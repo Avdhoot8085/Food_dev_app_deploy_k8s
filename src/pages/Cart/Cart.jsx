@@ -1,0 +1,35 @@
+import React, { useContext } from "react";
+import "./Cart.css";
+import { StoreContext } from "../../context/StoreCotext";
+
+const Cart = () => {
+  const { cartItems, food_list, removeFromCart } = useContext(StoreContext);
+
+  return (
+    <div className="cart">
+      <div className="cart_item">
+        <div className="cart_item_title">
+          <p>Items</p>
+          <p>Title</p>
+          <p>Price</p>
+          <p>Quantity</p>
+          <p>Total</p>
+          <p>Remove</p>
+        </div>
+        <br />
+        <hr />
+        {food_list.map((item, index) => {
+          if (cartItems[item._id] > 0) {
+            return (
+              <div className="cart_item_title cart_item_item">
+                <p>{item.name}</p>
+              </div>
+            );
+          }
+        })}
+      </div>
+    </div>
+  );
+};
+
+export default Cart;
